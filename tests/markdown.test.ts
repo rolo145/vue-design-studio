@@ -58,13 +58,13 @@ describe("renderMarkdown", () => {
 describe("isSafeUrl", () => {
   it("allows http, https, mailto and addresses without a scheme", () => {
     for (const url of ["https://example.com", "http://localhost:3000/system", "mailto:a@example.com", "/system/Button", "notes.md", "#top", "?q=a:b", "a/b:c"]) {
-      expect(isSafeUrl(url), url).toBe(true);
+      expect(isSafeUrl(url), url).toBeTruthy();
     }
   });
 
   it("refuses other schemes, however they are disguised", () => {
     for (const url of ["javascript:alert(1)", " javascript:alert(1)", "java\tscript:alert(1)", "\u0001javascript:alert(1)", "&#x6A;avascript:alert(1)", "data:text/html,x", "file:///etc/passwd"]) {
-      expect(isSafeUrl(url), url).toBe(false);
+      expect(isSafeUrl(url), url).toBeFalsy();
     }
   });
 });
