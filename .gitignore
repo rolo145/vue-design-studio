@@ -1,0 +1,14 @@
+.nuxt
+.output
+.data
+dist
+node_modules
+.env
+.DS_Store
+.superpowers
+.export
+*.bak
+.claude/settings.local.json
+.idea
+*.log
+exports

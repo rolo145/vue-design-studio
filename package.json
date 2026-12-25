@@ -1,0 +1,44 @@
+{
+  "name": "vue-design-studio",
+  "description": "A local studio for designing UI in Vue with an AI agent: real Vue screens as live frames on a board.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare",
+    "lint": "vue-lint",
+    "typecheck": "tsc --noEmit --runExternalCode",
+    "tokens": "node scripts/tokens.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest watch"
+  },
+  "dependencies": {
+    "@babel/parser": "7.29.13",
+    "@iconify-json/lucide": "1.2.166",
+    "@nuxt/ui": "4.13.2",
+    "@tailwindcss/vite": "4.3.5",
+    "@vueuse/core": "15.1.0",
+    "@vueuse/nuxt": "15.1.0",
+    "marked": "18.4.2",
+    "nuxt": "4.6.4",
+    "tailwindcss": "4.3.5"
+  },
+  "devDependencies": {
+    "@roland.botka/oxlint-vue-rules": "0.7.2",
+    "@types/node": "26.6.12",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2",
+    "vize": "0.912.0"
+  },
+  "overrides": {
+    "@mapbox/node-pre-gyp": {
+      "tar": "^8.0.2"
+    },
+    "readdir-glob": {
+      "minimatch": "^11.0.8"
+    }
+  }
+}

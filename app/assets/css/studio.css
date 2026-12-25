@@ -1,0 +1,30 @@
+/* The studio's own look, independent of the design system: black and white, green only for approved designs. */
+:root {
+  --ui-primary: #000;
+  --ui-secondary: #525252;
+  --ui-success: #16a34a;
+  --ui-info: #525252;
+  --ui-warning: #525252;
+  --ui-error: #dc2626;
+
+  --ui-text-dimmed: #a3a3a3;
+  --ui-text-muted: #737373;
+  --ui-text-toned: #404040;
+  --ui-text: #171717;
+  --ui-text-highlighted: #000;
+  --ui-text-inverted: #fff;
+
+  --ui-bg: #fff;
+  --ui-bg-muted: #fafafa;
+  --ui-bg-elevated: #f5f5f5;
+  --ui-bg-accented: #e5e5e5;
+  --ui-bg-inverted: #000;
+
+  --ui-border: #e5e5e5;
+  --ui-border-muted: #f5f5f5;
+  --ui-border-accented: #d4d4d4;
+  --ui-border-inverted: #000;
+
+  --ui-radius: 0.25rem;
+  --studio-css: 1;
+}

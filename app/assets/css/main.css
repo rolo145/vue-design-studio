@@ -1,0 +1,31 @@
+/* The studio's own stylesheet, loaded only through its layout. Designs get system/styles.* instead. */
+@import "tailwindcss" source(none);
+@import "@nuxt/ui";
+
+@source "../..";
+
+@layer base {
+  :is(
+    a[href],
+    button,
+    summary,
+    select,
+    label[for],
+    input[type="checkbox"],
+    input[type="radio"],
+    [role="button"],
+    [role="switch"],
+    [role="tab"],
+    [role="menuitem"],
+    [role="option"],
+    [role="checkbox"],
+    [role="radio"]
+  ):not(:disabled, [aria-disabled="true"], [data-disabled]) {
+    cursor: pointer;
+  }
+}
+
+/* Marks the studio's CSS, so a test can tell that none of it reached a preview or an export. */
+:root {
+  --studio-css: 1;
+}

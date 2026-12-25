@@ -1,0 +1,9 @@
+# Same line endings on every system; the shell hooks break with Windows line endings.
+* text=auto eol=lf
+*.ttf binary
+*.otf binary
+*.woff binary
+*.woff2 binary
+*.png binary
+*.jpg binary
+*.ico binary

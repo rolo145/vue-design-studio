@@ -1,0 +1,37 @@
+/*
+ * The design system's stylesheet: previews, component examples and exported screens load this file and nothing
+ * else, never the studio's own CSS. This app is built on Nuxt UI and Tailwind; an app built otherwise replaces
+ * this file with its own (system/styles.css or system/styles.scss), see the start-design-system skill.
+ */
+@import "tailwindcss" source(none);
+@import "@nuxt/ui";
+/* The theme (--ui-* variables), generated from system/theme/tokens.json: change the tokens, never tokens.css. */
+@import "./theme/tokens.css";
+
+@source "../designs";
+@source not "../designs/*/board.json";
+@source not "../designs/**/comments.json";
+@source ".";
+/* Nuxt UI adds the studio's app/ as a source; the studio's own classes do not belong in the design's CSS. */
+@source not "../app";
+
+@layer base {
+  :is(
+    a[href],
+    button,
+    summary,
+    select,
+    label[for],
+    input[type="checkbox"],
+    input[type="radio"],
+    [role="button"],
+    [role="switch"],
+    [role="tab"],
+    [role="menuitem"],
+    [role="option"],
+    [role="checkbox"],
+    [role="radio"]
+  ):not(:disabled, [aria-disabled="true"], [data-disabled]) {
+    cursor: pointer;
+  }
+}
