@@ -9,6 +9,11 @@ function escapeHtml(text: string): string {
   return text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll("\"", "&quot;");
 }
 
+// Text between tags. An entity the author wrote (&amp;, &#39;) stays one.
+function escapeText(text: string): string {
+  return text.replace(/&(?!(#\d{1,7}|#[Xx][a-fA-F0-9]{1,6}|\w+);)/g, "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll("\"", "&quot;").replaceAll("'", "&#39;");
+}
+
 // http, https, mailto, or an address without a scheme (a path, a query, an anchor).
 export function isSafeUrl(url: string): boolean {
   // Browsers drop spaces and control characters from a scheme, and read entities in an attribute.
@@ -23,6 +28,11 @@ const markdown = new Marked({
   renderer: {
     html({ text }) {
       return escapeHtml(text);
+    },
+    // After <pre>, <code>, <kbd> or <script> marked takes the text that follows as HTML already and writes it out as it is.
+    // Here that tag was shown as text, so what follows is text too.
+    text(token) {
+      return "tokens" in token && token.tokens ? this.parser.parseInline(token.tokens) : escapeText(token.text);
     },
     link({ href, tokens }) {
       return isSafeUrl(href) ? false : this.parser.parseInline(tokens);

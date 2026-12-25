@@ -22,6 +22,21 @@ describe("renderMarkdown", () => {
     expect(html).toContain("&lt;img src=x onerror=alert(1)&gt;");
   });
 
+  it("shows HTML as text after a tag in which marked leaves text as it is", () => {
+    for (const tag of ["kbd", "code", "pre", "script", "KBD"]) {
+      for (const source of [`x <${tag}><img/src=x onerror=alert(1)>`, `<${tag}>\n\n<img/src=x onerror=alert(1)>`, `x <${tag}>a <b/onclick=alert(1)>c</${tag}> <svg/onload=alert(1)>`]) {
+        const html = renderMarkdown(source);
+        expect(html, source).not.toMatch(/<(img|b|svg|kbd|code|pre|script)[\s/>]/i);
+        expect(html, source).toContain("&lt;");
+      }
+    }
+  });
+
+  it("keeps text and entities as they were", () => {
+    expect(renderMarkdown("a < b & c &amp; d &copy; \\<e> it's")).toBe("<p>a &lt; b &amp; c &amp; d &copy; &lt;e&gt; it&#39;s</p>\n");
+    expect(renderMarkdown("- loose\n\n- list **bold**")).toContain("<p>list <strong>bold</strong></p>");
+  });
+
   it("keeps ordinary links and images", () => {
     expect(renderMarkdown("[docs](https://example.com/a?b=1&c=2)")).toContain("<a href=\"https://example.com/a?b=1&amp;c=2\">docs</a>");
     expect(renderMarkdown("[log](../log.md#round)")).toContain("<a href=\"../log.md#round\">log</a>");
