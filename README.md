@@ -21,7 +21,13 @@ This repository is the empty studio: no designs and no design system yet. It is 
 
 ## Quick start
 
-Create your own copy with **Use this template** on GitHub and name it after the app with `-design`, for example `shop-design`. Keep it next to the app's own repository:
+Clone the studio into a folder named after the app with `-design`, for example `shop-design`:
+
+```bash
+git clone https://github.com/rolo145/vue-design-studio.git shop-design
+```
+
+The copy is yours: point it at a repository of your own with `git remote set-url origin <your repository>`. Keep it next to the app's own repository:
 
 ```
 shop/
